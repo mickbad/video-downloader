@@ -36,7 +36,7 @@ Your downloads and your own files are listed in one place, each with its title, 
 
 Paste the link of a video or a song and choose whether you want it as a **video** or as an **audio** file. The app supports a wide range of video websites thanks to yt-dlp. You can follow the progress of each download, with the percentage and the estimated time remaining, and restart a download that failed.
 
-![Main download MacOS](video-downloader-macos-main-download)
+![Main download MacOS](video-downloader-macos-main-download.png)
 
 ## Your libraries
 
@@ -116,7 +116,7 @@ Vos téléchargements et vos propres fichiers sont listés au même endroit, ave
 
 Collez le lien d'une vidéo ou d'un morceau et choisissez si vous le voulez en **vidéo** ou en fichier **audio**. L'application prend en charge un grand nombre de sites vidéo grâce à yt-dlp. Vous suivez l'avancement de chaque téléchargement, avec le pourcentage et le temps restant estimé, et vous pouvez relancer un téléchargement qui a échoué.
 
-![Main download MacOS](video-downloader-macos-main-download)
+![Main download MacOS](video-downloader-macos-main-download.png)
 
 ## Vos bibliothèques
 
