@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>video-downloader</title>
+<meta name="description" content="Download videos and music, organise them in your library and edit them with easy audio tools. Windows, macOS and Linux.">
+<meta property="og:title" content="video-downloader">
+<meta property="og:description" content="Download, edit and remix your media: cut, normalise, change key and tempo, new duration, voice separation and karaoke.">
+<meta property="og:image" content="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png">
+<meta property="og:type" content="website">
+<script>
+  // thème appliqué avant l'affichage pour éviter un flash
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("vd-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+/* ============================================================
+   Variables
+   ============================================================ */
+:root {
+  --bg: #f6f5fb;
+  --bg2: #ffffff;
+  --text: #15152a;
+  --muted: #5d5d78;
+  --line: rgba(20, 20, 50, .10);
+  --card: #ffffff;
+  --shadow: 0 12px 40px rgba(60, 40, 140, .12);
+  --a1: #7c5cff;
+  --a2: #ff5c9d;
+  --a3: #ffb347;
+  --grad: linear-gradient(120deg, var(--a1), var(--a2) 55%, var(--a3));
+  --radius: 20px;
+  --maxw: 1120px;
+}
+[data-theme="dark"] {
+  --bg: #0d0d1a;
+  --bg2: #13132a;
+  --text: #f2f2fb;
+  --muted: #a3a3c2;
+  --line: rgba(255, 255, 255, .10);
+  --card: #17172f;
+  --shadow: 0 12px 40px rgba(0, 0, 0, .5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background .4s, color .4s;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.container { width: min(var(--maxw), 100% - 40px); margin-inline: auto; }
+
+/* ============================================================
+   Fond animé
+   ============================================================ */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .blob { opacity: .28; }
+.blob.b1 { width: 520px; height: 520px; background: var(--a1); top: -140px; left: -120px; }
+.blob.b2 { width: 460px; height: 460px; background: var(--a2); top: 30%; right: -160px; animation-duration: 28s; animation-delay: -6s; }
+.blob.b3 { width: 420px; height: 420px; background: var(--a3); bottom: -160px; left: 25%; animation-duration: 25s; animation-delay: -12s; opacity: .22; }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(60px, 50px) scale(1.15); }
+}
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+header.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s, box-shadow .3s;
+}
+header.nav.scrolled { border-bottom-color: var(--line); box-shadow: 0 6px 24px rgba(0, 0, 0, .06); }
+.nav-inner { display: flex; align-items: center; gap: 18px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; letter-spacing: -.02em; font-size: 1.08rem; }
+.brand-logo {
+  width: 34px; height: 34px; border-radius: 10px; background: var(--grad);
+  display: grid; place-items: center; color: #fff; font-size: 1.05rem;
+  box-shadow: 0 6px 18px rgba(124, 92, 255, .45);
+}
+.nav-links { display: flex; gap: 6px; margin-left: auto; }
+.nav-links a {
+  text-decoration: none; color: var(--muted); font-weight: 600; font-size: .93rem;
+  padding: 8px 12px; border-radius: 10px; transition: color .2s, background .2s;
+}
+.nav-links a:hover { color: var(--text); background: var(--line); }
+.nav-tools { display: flex; align-items: center; gap: 8px; }
+.seg { display: inline-flex; background: var(--line); border-radius: 999px; padding: 3px; }
+.seg button {
+  border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: .8rem;
+  padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: all .25s;
+}
+.seg button.on { background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--line); color: var(--text); font-size: 1.05rem; transition: transform .3s;
+}
+.icon-btn:hover { transform: rotate(25deg) scale(1.08); }
+
+/* ============================================================
+   Boutons
+   ============================================================ */
+.btn {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px; border-radius: 14px; font-weight: 800; font-size: 1rem;
+  text-decoration: none; border: 0; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(0); }
+.btn-primary { color: #fff; background: var(--grad); background-size: 200% 100%; box-shadow: 0 10px 28px rgba(255, 92, 157, .35); animation: shift 6s linear infinite; }
+.btn-primary:hover { box-shadow: 0 14px 34px rgba(255, 92, 157, .5); }
+.btn-primary::after {
+  content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg); transition: left .6s;
+}
+.btn-primary:hover::after { left: 130%; }
+.btn-coffee { background: #ffdd00; color: #1a1a1a; box-shadow: 0 10px 24px rgba(255, 221, 0, .28); }
+.btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--line); }
+@keyframes shift { to { background-position: 200% 0; } }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero { padding: 64px 0 40px; }
+.hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 48px; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); font-size: .85rem; font-weight: 700; color: var(--muted);
+  box-shadow: var(--shadow);
+}
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: #2ea44f; box-shadow: 0 0 0 0 rgba(46, 164, 79, .6); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(46, 164, 79, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 164, 79, 0); } }
+h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.06; letter-spacing: -.035em; margin: 20px 0 18px; font-weight: 900; }
+.grad-text { background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shift 7s linear infinite; }
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 560px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 14px; }
+.note { color: var(--muted); font-size: .9rem; }
+
+/* égaliseur animé */
+.eq { display: flex; align-items: flex-end; gap: 4px; height: 44px; margin-top: 28px; }
+.eq span {
+  flex: 1; max-width: 8px; border-radius: 4px; background: var(--grad);
+  height: 20%; transform-origin: bottom; animation: bounce var(--d, 1s) ease-in-out infinite alternate;
+}
+@keyframes bounce { from { height: 12%; } to { height: var(--h, 100%); } }
+
+/* cadre de capture */
+.frame-wrap { perspective: 1200px; }
+.frame {
+  border-radius: 16px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 30px 70px rgba(60, 40, 140, .28); overflow: hidden;
+  transition: transform .25s ease-out; transform-style: preserve-3d;
+  animation: floaty 7s ease-in-out infinite;
+}
+@keyframes floaty { 50% { translate: 0 -10px; } }
+.frame-bar { display: flex; gap: 7px; padding: 11px 14px; background: var(--bg2); border-bottom: 1px solid var(--line); }
+.frame-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.frame-bar i:nth-child(2) { background: #febc2e; }
+.frame-bar i:nth-child(3) { background: #28c840; }
+.frame img { width: 100%; height: auto; }
+.shot.missing img { display: none; }
+.shot.missing::before {
+  content: "🖼️"; display: grid; place-items: center; min-height: 240px; font-size: 3rem;
+  background: var(--bg2); color: var(--muted);
+}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+section { padding: 84px 0; }
+.sec-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+.eyebrow { font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--a1); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -.03em; line-height: 1.15; margin: 10px 0 14px; font-weight: 900; }
+.sec-head p { color: var(--muted); font-size: 1.05rem; }
+
+.grid { display: grid; gap: 20px; }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--a1) 45%, var(--line)); }
+.ico {
+  width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 16px;
+  background: color-mix(in srgb, var(--a1) 14%, transparent);
+  transition: transform .4s;
+}
+.card:hover .ico { transform: rotate(-8deg) scale(1.12); }
+.card h3 { font-size: 1.08rem; margin-bottom: 6px; letter-spacing: -.01em; }
+.card p { color: var(--muted); font-size: .96rem; }
+
+/* actions sur un fichier */
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+.chip {
+  padding: 9px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+  font-weight: 700; font-size: .9rem; transition: transform .2s, background .2s, color .2s;
+}
+.chip:hover { transform: translateY(-3px); background: var(--grad); color: #fff; border-color: transparent; }
+
+/* onglets de captures */
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+.tab {
+  border: 1px solid var(--line); background: var(--card); color: var(--muted); font-weight: 700;
+  padding: 10px 18px; border-radius: 999px; cursor: pointer; font-size: .93rem; transition: all .25s;
+}
+.tab:hover { color: var(--text); transform: translateY(-2px); }
+.tab.on { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 8px 22px rgba(255, 92, 157, .32); }
+.stage { max-width: 940px; margin-inline: auto; }
+.stage .frame { animation: none; }
+.stage .shot-in { animation: swap .55s cubic-bezier(.2, .8, .2, 1); }
+@keyframes swap { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+.caption { text-align: center; color: var(--muted); margin-top: 18px; min-height: 3em; }
+
+/* bandeau karaoké */
+.callout {
+  position: relative; overflow: hidden; border-radius: 28px; padding: 46px;
+  background: var(--grad); background-size: 200% 200%; animation: shift 10s linear infinite; color: #fff;
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center;
+  box-shadow: 0 30px 70px rgba(124, 92, 255, .35);
+}
+.callout h2 { color: #fff; margin-top: 0; }
+.callout p { opacity: .95; font-size: 1.05rem; }
+.callout .frame { box-shadow: 0 20px 50px rgba(0, 0, 0, .35); animation: none; }
+.callout::before, .callout::after { content: "♪"; position: absolute; font-size: 7rem; opacity: .12; animation: floaty 6s ease-in-out infinite; }
+.callout::before { top: -10px; right: 40%; }
+.callout::after { bottom: -30px; left: 40%; content: "♫"; animation-delay: -3s; }
+
+/* bon à savoir */
+.info { max-width: 820px; margin-inline: auto; display: grid; gap: 14px; }
+.info li {
+  list-style: none; display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; transition: transform .25s;
+}
+.info li:hover { transform: translateX(6px); }
+.info li b { font-size: 1.3rem; line-height: 1.3; }
+.info a { color: var(--a1); font-weight: 700; }
+
+/* soutien */
+.support { text-align: center; }
+.support .box {
+  max-width: 720px; margin-inline: auto; padding: 48px 32px; border-radius: 28px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.support .cup { font-size: 3rem; display: inline-block; animation: wobble 3s ease-in-out infinite; }
+@keyframes wobble { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+.support p { color: var(--muted); margin: 10px 0 24px; }
+
+footer { padding: 36px 0 54px; text-align: center; color: var(--muted); font-size: .92rem; }
+footer a { font-weight: 700; text-decoration: none; }
+footer a:hover { color: var(--a1); }
+
+/* ============================================================
+   Apparition au défilement
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--delay, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 980px) {
+  .hero-grid, .callout { grid-template-columns: 1fr; }
+  .g4 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { display: none; }
+  .nav-tools { margin-left: auto; }
+  .callout { padding: 32px 24px; }
+}
+@media (max-width: 600px) {
+  section { padding: 60px 0; }
+  .hero { padding-top: 36px; }
+  .g4, .g3 { grid-template-columns: 1fr; }
+  .btn { width: 100%; justify-content: center; }
+  .nav-cta { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+</div>
+
+<!-- ===================== Navigation ===================== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top"><span class="brand-logo">▶</span> video-downloader</a>
+    <nav class="nav-links">
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#tools" data-i18n="nav_tools">Tools</a>
+      <a href="#screens" data-i18n="nav_screens">Screenshots</a>
+      <a href="#info" data-i18n="nav_info">Good to know</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="seg" role="group" aria-label="Language">
+        <button data-lang="en">EN</button><button data-lang="fr">FR</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme">🌙</button>
+      <a class="btn btn-primary nav-cta" style="padding:9px 16px;font-size:.9rem" href="https://github.com/mickbad/video-downloader/releases" data-i18n="cta_download_short">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===================== Hero ===================== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="pill"><i></i><span data-i18n="hero_pill">Windows · macOS · Linux</span></span>
+      <h1><span data-i18n="hero_title_1">Download.</span> <span class="grad-text" data-i18n="hero_title_2">Edit. Remix.</span></h1>
+      <p class="lead" data-i18n="hero_lead">Download videos and music from the Internet, keep them in your own library and edit them with easy-to-use audio tools. No technical knowledge needed: paste a link, download, and open the tools you want.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/mickbad/video-downloader/releases">⬇ <span data-i18n="cta_download">Download the app</span></a>
+        <a class="btn btn-coffee" href="https://buymeacoffee.com/mickbad">☕ Buy Me a Coffee</a>
+      </div>
+      <p class="note" data-i18n="hero_note">See the release page to download the app.</p>
+      <div class="eq" id="eq" aria-hidden="true"></div>
+    </div>
+
+    <div class="frame-wrap reveal" style="--delay:.15s">
+      <div class="frame" id="heroFrame">
+        <div class="frame-bar"><i></i><i></i><i></i></div>
+        <div class="shot"><img src="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png" alt="video-downloader main window" onerror="this.parentElement.classList.add('missing')"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Fonctionnalités ===================== -->
+<section id="features">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="feat_eyebrow">Features</span>
+      <h2 data-i18n="feat_title">Everything you need, in one app</h2>
+      <p data-i18n="feat_sub">From the first download to the final edit, without leaving the window.</p>
+    </div>
+
+    <div class="grid g4">
+      <div class="card reveal" style="--delay:0s">
+        <div class="ico">⬇️</div>
+        <h3 data-i18n="f1_t">Easy downloading</h3>
+        <p data-i18n="f1_p">Paste a link and pick video or audio. Follow each download with the percentage and the estimated time remaining, and restart one that failed.</p>
+      </div>
+      <div class="card reveal" style="--delay:.08s">
+        <div class="ico">📚</div>
+        <h3 data-i18n="f2_t">Your libraries</h3>
+        <p data-i18n="f2_p">Your downloads and your own MP3 / MP4 files live in one place, with title, size and duration. Clean up the list in one click.</p>
+      </div>
+      <div class="card reveal" style="--delay:.16s">
+        <div class="ico">🎛️</div>
+        <h3 data-i18n="f3_t">Editing tools</h3>
+        <p data-i18n="f3_p">Cut, normalise, remove silences, change key and speed, stretch a song to a new length. Your original file is never modified.</p>
+      </div>
+      <div class="card reveal" style="--delay:.24s">
+        <div class="ico">🎤</div>
+        <h3 data-i18n="f4_t">Karaoke mode</h3>
+        <p data-i18n="f4_p">Separate vocals and instruments, or create a karaoke video from any song.</p>
+      </div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:64px;margin-bottom:0">
+      <h2 style="font-size:1.5rem" data-i18n="file_title">On every file, in one click</h2>
+    </div>
+    <div class="chips">
+      <span class="chip reveal" style="--delay:0s" data-i18n="file_1">🔊 Play a short preview</span>
+      <span class="chip reveal" style="--delay:.05s" data-i18n="file_2">📂 Open the file or its folder</span>
+      <span class="chip reveal" style="--delay:.1s" data-i18n="file_3">🏷️ Edit ID3 tags</span>
+      <span class="chip reveal" style="--delay:.15s" data-i18n="file_4">✨ AI analysis (transcription)</span>
+      <span class="chip reveal" style="--delay:.2s" data-i18n="file_5">🎚️ Editing tools</span>
+      <span class="chip reveal" style="--delay:.25s" data-i18n="file_6">🗑️ Delete</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Outils ===================== -->
+<section id="tools">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="tools_eyebrow">Editing tools</span>
+      <h2 data-i18n="tools_title">Open the toolbox with one button</h2>
+      <p data-i18n="tools_sub">Use the Mixing button on any audio or video file. Every tool creates a new file and adds it to your library.</p>
+    </div>
+
+    <div class="grid g4">
+      <div class="card reveal" style="--delay:0s"><div class="ico">✂️</div><h3 data-i18n="t1_t">Cut ranges</h3><p data-i18n="t1_p">Keep only the parts you want. Add ranges, adjust them with the sliders or by typing the times, then apply.</p></div>
+      <div class="card reveal" style="--delay:.06s"><div class="ico">📊</div><h3 data-i18n="t2_t">Audio normalisation</h3><p data-i18n="t2_p">Evens out the volume so the whole file plays at a comfortable, consistent level.</p></div>
+      <div class="card reveal" style="--delay:.12s"><div class="ico">🔇</div><h3 data-i18n="t3_t">Silence removal</h3><p data-i18n="t3_p">Removes the silence at the beginning and the end, or every silence in the file.</p></div>
+      <div class="card reveal" style="--delay:.18s"><div class="ico">🎞️</div><h3 data-i18n="t4_t">Convert to audio</h3><p data-i18n="t4_p">Extracts the sound of a video into an audio file.</p></div>
+      <div class="card reveal" style="--delay:0s"><div class="ico">🎼</div><h3 data-i18n="t5_t">Key and tempo</h3><p data-i18n="t5_p">Change the key (up to one octave up or down, semitone by semitone) and the speed (0.5× to 2×), independently of each other.</p></div>
+      <div class="card reveal" style="--delay:.06s"><div class="ico">⏱️</div><h3 data-i18n="t6_t">New duration</h3><p data-i18n="t6_p">Make a song shorter or longer (half to twice its length). Musically matching passages are repeated or removed and blended smoothly.</p></div>
+      <div class="card reveal" style="--delay:.12s"><div class="ico">🎙️</div><h3 data-i18n="t7_t">Voice separation</h3><p data-i18n="t7_p">Splits a song into voice, instruments and, depending on the mode, drums, bass, guitar or piano.</p></div>
+      <div class="card reveal" style="--delay:.18s"><div class="ico">🎬</div><h3 data-i18n="t8_t">Karaoke video</h3><p data-i18n="t8_p">Creates a karaoke video from a song, with the vocals removed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Captures ===================== -->
+<section id="screens">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="scr_eyebrow">Screenshots</span>
+      <h2 data-i18n="scr_title">See it in action</h2>
+    </div>
+
+    <div class="tabs reveal" id="tabs" role="tablist">
+      <button class="tab on" role="tab" data-shot="0" data-i18n="scr_t0">Main window</button>
+      <button class="tab" role="tab" data-shot="1" data-i18n="scr_t1">Downloading</button>
+      <button class="tab" role="tab" data-shot="2" data-i18n="scr_t2">Editing tools</button>
+      <button class="tab" role="tab" data-shot="3" data-i18n="scr_t3">Karaoke</button>
+    </div>
+
+    <div class="stage reveal" style="--delay:.1s">
+      <div class="frame" id="stageFrame">
+        <div class="frame-bar"><i></i><i></i><i></i></div>
+        <div class="shot" id="stageShot"><img id="stageImg" src="" alt=""></div>
+      </div>
+      <p class="caption" id="caption"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Karaoké ===================== -->
+<section>
+  <div class="container">
+    <div class="callout reveal">
+      <div>
+        <h2 data-i18n="kar_title">Karaoke mode</h2>
+        <p data-i18n="kar_p">Karaoke mode separates vocals and instruments from an audio file. An Internet connection is required to download the separation models.</p>
+      </div>
+      <div class="frame">
+        <div class="frame-bar"><i></i><i></i><i></i></div>
+        <div class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos-karaoke.png" alt="Karaoke mode" onerror="this.parentElement.classList.add('missing')"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Bon à savoir ===================== -->
+<section id="info">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="info_eyebrow">Good to know</span>
+      <h2 data-i18n="info_title">A few things before you start</h2>
+    </div>
+    <ul class="info">
+      <li class="reveal"><b>📡</b><span data-i18n="info_1">Videos are downloaded with the embedded <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">yt-dlp</a> program. Please refer to the yt-dlp project to see the full list of supported websites.</span></li>
+      <li class="reveal" style="--delay:.06s"><b>🌐</b><span data-i18n="info_2">An Internet connection is needed to download media and for the AI and server-based tools (karaoke video, transcription).</span></li>
+      <li class="reveal" style="--delay:.12s"><b>⏳</b><span data-i18n="info_3">Some tools take a little time on long files: a progress window shows the percentage and the estimated time remaining.</span></li>
+      <li class="reveal" style="--delay:.18s"><b>📏</b><span data-i18n="info_4">Some online tools are limited to media of a maximum duration.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== Soutien ===================== -->
+<section class="support" id="support">
+  <div class="container">
+    <div class="box reveal">
+      <div class="cup">☕</div>
+      <h2 data-i18n="sup_title">Support the project</h2>
+      <p data-i18n="sup_p"><b>video-downloader</b> is made by an independent developer. If it is useful to you, you can support its development.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+        <a class="btn btn-coffee" href="https://buymeacoffee.com/mickbad">☕ Buy Me a Coffee</a>
+        <a class="btn btn-ghost" href="https://github.com/mickbad/video-downloader/releases">⬇ <span data-i18n="cta_download">Download the app</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <a href="https://github.com/mickbad/video-downloader">video-downloader on GitHub</a> ·
+    <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var IMG = "https://raw.githubusercontent.com/mickbad/video-downloader/main/";
+  var SHOTS = [
+    "video-downloader-macos.png",
+    "video-downloader-macos-main-download.png",
+    "video-downloader-macos-mixing.png",
+    "video-downloader-macos-karaoke.png"
+  ];
+
+  /* ---------------- Traductions ---------------- */
+  var I18N = {
+    en: {
+      nav_features: "Features", nav_tools: "Tools", nav_screens: "Screenshots", nav_info: "Good to know",
+      cta_download: "Download the app", cta_download_short: "Download",
+      hero_pill: "Windows · macOS · Linux",
+      hero_title_1: "Download.", hero_title_2: "Edit. Remix.",
+      hero_lead: "Download videos and music from the Internet, keep them in your own library and edit them with easy-to-use audio tools. No technical knowledge needed: paste a link, download, and open the tools you want.",
+      hero_note: "See the release page to download the app.",
+      feat_eyebrow: "Features", feat_title: "Everything you need, in one app",
+      feat_sub: "From the first download to the final edit, without leaving the window.",
+      f1_t: "Easy downloading", f1_p: "Paste a link and pick video or audio. Follow each download with the percentage and the estimated time remaining, and restart one that failed.",
+      f2_t: "Your libraries", f2_p: "Your downloads and your own MP3 / MP4 files live in one place, with title, size and duration. Clean up the list in one click.",
+      f3_t: "Editing tools", f3_p: "Cut, normalise, remove silences, change key and speed, stretch a song to a new length. Your original file is never modified.",
+      f4_t: "Karaoke mode", f4_p: "Separate vocals and instruments, or create a karaoke video from any song.",
+      file_title: "On every file, in one click",
+      file_1: "🔊 Play a short preview", file_2: "📂 Open the file or its folder", file_3: "🏷️ Edit ID3 tags",
+      file_4: "✨ AI analysis (transcription)", file_5: "🎚️ Editing tools", file_6: "🗑️ Delete",
+      tools_eyebrow: "Editing tools", tools_title: "Open the toolbox with one button",
+      tools_sub: "Use the Mixing button on any audio or video file. Every tool creates a new file and adds it to your library.",
+      t1_t: "Cut ranges", t1_p: "Keep only the parts you want. Add ranges, adjust them with the sliders or by typing the times, then apply.",
+      t2_t: "Audio normalisation", t2_p: "Evens out the volume so the whole file plays at a comfortable, consistent level.",
+      t3_t: "Silence removal", t3_p: "Removes the silence at the beginning and the end, or every silence in the file.",
+      t4_t: "Convert to audio", t4_p: "Extracts the sound of a video into an audio file.",
+      t5_t: "Key and tempo", t5_p: "Change the key (up to one octave up or down, semitone by semitone) and the speed (0.5× to 2×), independently of each other.",
+      t6_t: "New duration", t6_p: "Make a song shorter or longer (half to twice its length). Musically matching passages are repeated or removed and blended smoothly.",
+      t7_t: "Voice separation", t7_p: "Splits a song into voice, instruments and, depending on the mode, drums, bass, guitar or piano.",
+      t8_t: "Karaoke video", t8_p: "Creates a karaoke video from a song, with the vocals removed.",
+      scr_eyebrow: "Screenshots", scr_title: "See it in action",
+      scr_t0: "Main window", scr_t1: "Downloading", scr_t2: "Editing tools", scr_t3: "Karaoke",
+      cap0: "Your downloads and your own files in one place, each with its title, size and duration.",
+      cap1: "Paste a link, choose video or audio and follow the progress of each download.",
+      cap2: "Cut, normalise, change key and tempo, set a new duration… all from one dialog.",
+      cap3: "Separate vocals and instruments, or create a karaoke video.",
+      kar_title: "Karaoke mode",
+      kar_p: "Karaoke mode separates vocals and instruments from an audio file. An Internet connection is required to download the separation models.",
+      info_eyebrow: "Good to know", info_title: "A few things before you start",
+      info_1: "Videos are downloaded with the embedded <a href=\"https://github.com/yt-dlp/yt-dlp\" target=\"_blank\" rel=\"noopener\">yt-dlp</a> program. Please refer to the yt-dlp project to see the full list of supported websites.",
+      info_2: "An Internet connection is needed to download media and for the AI and server-based tools (karaoke video, transcription).",
+      info_3: "Some tools take a little time on long files: a progress window shows the percentage and the estimated time remaining.",
+      info_4: "Some online tools are limited to media of a maximum duration.",
+      sup_title: "Support the project",
+      sup_p: "<b>video-downloader</b> is made by an independent developer. If it is useful to you, you can support its development.",
+      page_title: "video-downloader – Download, edit and remix your media"
+    },
+    fr: {
+      nav_features: "Fonctionnalités", nav_tools: "Outils", nav_screens: "Captures", nav_info: "Bon à savoir",
+      cta_download: "Télécharger l'application", cta_download_short: "Télécharger",
+      hero_pill: "Windows · macOS · Linux",
+      hero_title_1: "Téléchargez.", hero_title_2: "Retouchez. Remixez.",
+      hero_lead: "Téléchargez des vidéos et de la musique depuis Internet, rangez-les dans votre propre bibliothèque et retouchez-les avec des outils audio simples. Aucune connaissance technique : collez un lien, téléchargez, puis ouvrez les outils dont vous avez besoin.",
+      hero_note: "Rendez-vous sur la page des releases pour télécharger l'application.",
+      feat_eyebrow: "Fonctionnalités", feat_title: "Tout ce qu'il vous faut, dans une seule application",
+      feat_sub: "Du premier téléchargement à la retouche finale, sans quitter la fenêtre.",
+      f1_t: "Téléchargement facile", f1_p: "Collez un lien et choisissez vidéo ou audio. Suivez chaque téléchargement avec le pourcentage et le temps restant, et relancez celui qui a échoué.",
+      f2_t: "Vos bibliothèques", f2_p: "Vos téléchargements et vos propres fichiers MP3 / MP4 au même endroit, avec titre, taille et durée. Nettoyez la liste en un clic.",
+      f3_t: "Outils de retouche", f3_p: "Découpez, normalisez, supprimez les silences, changez tonalité et vitesse, allongez ou raccourcissez un morceau. Votre fichier d'origine n'est jamais modifié.",
+      f4_t: "Mode karaoké", f4_p: "Séparez les voix et les instruments, ou créez une vidéo de karaoké à partir de n'importe quel morceau.",
+      file_title: "Sur chaque fichier, en un clic",
+      file_1: "🔊 Écouter un court extrait", file_2: "📂 Ouvrir le fichier ou son dossier", file_3: "🏷️ Modifier les tags ID3",
+      file_4: "✨ Analyse IA (transcription)", file_5: "🎚️ Outils de retouche", file_6: "🗑️ Supprimer",
+      tools_eyebrow: "Outils de retouche", tools_title: "Ouvrez la boîte à outils en un bouton",
+      tools_sub: "Utilisez le bouton Mixage sur n'importe quel fichier audio ou vidéo. Chaque outil crée un nouveau fichier ajouté à votre bibliothèque.",
+      t1_t: "Plages de coupure", t1_p: "Ne gardez que les passages qui vous intéressent. Ajoutez des plages, réglez-les avec les curseurs ou en saisissant les temps, puis appliquez.",
+      t2_t: "Normalisation audio", t2_p: "Uniformise le volume pour que tout le fichier soit joué à un niveau confortable et régulier.",
+      t3_t: "Gestion des silences", t3_p: "Supprime les silences au début et à la fin, ou tous les silences du fichier.",
+      t4_t: "Conversion en audio", t4_p: "Extrait le son d'une vidéo dans un fichier audio.",
+      t5_t: "Tonalité et tempo", t5_p: "Changez la tonalité (jusqu'à une octave vers le haut ou le bas, demi-ton par demi-ton) et la vitesse (0,5× à 2×), indépendamment l'une de l'autre.",
+      t6_t: "Nouvelle durée", t6_p: "Raccourcissez ou allongez un morceau (de la moitié au double). Les passages musicalement compatibles sont répétés ou supprimés puis fondus en douceur.",
+      t7_t: "Séparation des voix", t7_p: "Sépare un morceau en voix, instruments et, selon le mode, batterie, basse, guitare ou piano.",
+      t8_t: "Vidéo karaoké", t8_p: "Crée une vidéo de karaoké à partir d'un morceau, sans la voix.",
+      scr_eyebrow: "Captures d'écran", scr_title: "Découvrez-le en action",
+      scr_t0: "Fenêtre principale", scr_t1: "Téléchargement", scr_t2: "Outils de retouche", scr_t3: "Karaoké",
+      cap0: "Vos téléchargements et vos propres fichiers au même endroit, avec titre, taille et durée.",
+      cap1: "Collez un lien, choisissez vidéo ou audio et suivez l'avancement de chaque téléchargement.",
+      cap2: "Découpez, normalisez, changez tonalité et tempo, définissez une nouvelle durée… depuis une seule fenêtre.",
+      cap3: "Séparez les voix et les instruments, ou créez une vidéo de karaoké.",
+      kar_title: "Mode karaoké",
+      kar_p: "Le mode karaoké sépare les voix et les instruments d'un fichier audio. Une connexion Internet est nécessaire pour télécharger les modèles de séparation.",
+      info_eyebrow: "Bon à savoir", info_title: "Quelques informations avant de commencer",
+      info_1: "Les vidéos sont téléchargées grâce au programme <a href=\"https://github.com/yt-dlp/yt-dlp\" target=\"_blank\" rel=\"noopener\">yt-dlp</a>, embarqué dans le logiciel. Reportez-vous au projet yt-dlp pour consulter la liste complète des sites pris en charge.",
+      info_2: "Une connexion Internet est nécessaire pour télécharger les médias et pour les outils IA et serveur (vidéo karaoké, transcription).",
+      info_3: "Certains outils demandent un peu de temps sur les fichiers longs : une fenêtre de progression indique le pourcentage et le temps restant estimé.",
+      info_4: "Certains outils en ligne sont limités à des médias d'une durée maximale.",
+      sup_title: "Soutenir le projet",
+      sup_p: "<b>video-downloader</b> est développé par un développeur indépendant. S'il vous est utile, vous pouvez soutenir son développement.",
+      page_title: "video-downloader – Téléchargez, retouchez et remixez vos médias"
+    }
+  };
+
+  var lang = "en";
+  var captionEl = document.getElementById("caption");
+  var currentShot = 0;
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  function applyLang(l) {
+    lang = I18N[l] ? l : "en";
+    document.documentElement.lang = lang;
+    document.title = I18N[lang].page_title;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = I18N[lang][el.getAttribute("data-i18n")];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-lang") === lang);
+    });
+    captionEl.textContent = I18N[lang]["cap" + currentShot];
+    store("vd-lang", lang);
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+  });
+
+  /* ---------------- Thème ---------------- */
+  var themeBtn = document.getElementById("themeBtn");
+  function syncThemeIcon() {
+    themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
+  }
+  themeBtn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    store("vd-theme", next);
+    syncThemeIcon();
+  });
+  syncThemeIcon();
+
+  /* ---------------- Onglets de captures ---------------- */
+  var stageImg = document.getElementById("stageImg");
+  var stageShot = document.getElementById("stageShot");
+
+  function showShot(i) {
+    currentShot = i;
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.classList.toggle("on", Number(t.getAttribute("data-shot")) === i);
+    });
+    stageShot.classList.remove("missing", "shot-in");
+    void stageShot.offsetWidth; // relance l'animation
+    stageImg.onerror = function () { stageShot.classList.add("missing"); };
+    stageImg.src = IMG + SHOTS[i];
+    stageImg.alt = I18N[lang]["scr_t" + i];
+    stageShot.classList.add("shot-in");
+    captionEl.textContent = I18N[lang]["cap" + i];
+  }
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () { showShot(Number(t.getAttribute("data-shot"))); });
+  });
+
+  /* ---------------- Égaliseur animé ---------------- */
+  var eq = document.getElementById("eq");
+  for (var n = 0; n < 40; n++) {
+    var s = document.createElement("span");
+    s.style.setProperty("--h", (25 + Math.random() * 75).toFixed(0) + "%");
+    s.style.setProperty("--d", (0.5 + Math.random() * 0.9).toFixed(2) + "s");
+    s.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + "s";
+    eq.appendChild(s);
+  }
+
+  /* ---------------- Apparition au défilement ---------------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------------- Barre de navigation ---------------- */
+  var nav = document.getElementById("nav");
+  function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------- Inclinaison 3D de la capture ---------------- */
+  var frame = document.getElementById("heroFrame");
+  var canTilt = window.matchMedia("(hover: hover)").matches &&
+                !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canTilt) {
+    var wrap = frame.parentElement;
+    wrap.addEventListener("mousemove", function (e) {
+      var r = wrap.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      frame.style.transform = "rotateY(" + (x * 10).toFixed(2) + "deg) rotateX(" + (-y * 8).toFixed(2) + "deg)";
+    });
+    wrap.addEventListener("mouseleave", function () { frame.style.transform = ""; });
+  }
+
+  /* ---------------- Initialisation ---------------- */
+  var initial = load("vd-lang") ||
+    ((navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+  applyLang(initial);
+  showShot(0);
+})();
+</script>
+</body>
+</html>
