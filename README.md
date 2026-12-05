@@ -2,6 +2,8 @@
 
 Simple video downloader with yt-dlp support!
 
+Visit the [Website here](https://mickbad.github.io/video-downloader/)
+
 Support indie dev here :)
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-☕-FFDD00?style=for-the-badge)](https://buymeacoffee.com/mickbad)
