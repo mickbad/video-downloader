@@ -1,5 +1,24 @@
 [
   {
+    "version": "1.4.7+1",
+    "mandatory": false,
+    "beta": false,
+    "title": {
+      "fr": "Mise à jour pré noël 26",
+      "en": "Update before christmas 26"
+    },
+    "message": {
+      "fr": "Mixage audio/vidéo avec durée ajustable (plus courte ou plus longue)\nAjustement design des listes",
+      "en": "Audio/video mixing with adjustable duration (shorter or longer)\nNew listing design"
+    },
+    "url": {
+      "macos": "https://github.com/mickbad/video-downloader/releases/download/1.4.7/VideoDownloaderRicochets-macOS-1.4.7.dmg",
+      "linux": "https://github.com/mickbad/video-downloader/releases/download/1.4.7/youtube_downloader-x86_64-1.4.7.AppImage",
+      "windows": "https://github.com/mickbad/video-downloader/releases/download/1.4.7/VideoDownloaderRicochets-win64-1.4.7.exe"
+    }
+  },
+    
+  {
     "version": "1.4.6+1",
     "mandatory": false,
     "beta": false,
