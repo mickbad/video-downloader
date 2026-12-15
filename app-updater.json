@@ -1,4 +1,25 @@
-[
+[  
+  {
+    "version": "1.4.8+1",
+    "mandatory": false,
+    "beta": false,
+    "title": {
+      "fr": "Mise à jour pour l'avent de noël 26",
+      "en": "Christmas Advent 26 update",
+      "it": "Aggiornamento per l'Avvento di Natale 26"
+    },
+    "message": {
+      "fr": "Mise en place du ducking sur un média (mettre en valeur la voix)\nAjustement design des listes",
+      "en": "Applying voice-enhancing techniques to a medium (emphasizing the voice)",
+      "it": "Applicazione di tecniche di miglioramento della voce su un medium (per enfatizzare la voce)"
+    },
+    "url": {
+      "macos": "https://github.com/mickbad/video-downloader/releases/download/1.4.8/VideoDownloaderRicochets-macOS-1.4.8.dmg",
+      "linux": "https://github.com/mickbad/video-downloader/releases/download/1.4.8/youtube_downloader-x86_64-1.4.8.AppImage",
+      "windows": "https://github.com/mickbad/video-downloader/releases/download/1.4.8/VideoDownloaderRicochets-win64-1.4.8.exe"
+    }
+  },
+    
   {
     "version": "1.4.7+1",
     "mandatory": false,
