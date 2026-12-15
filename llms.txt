@@ -1,0 +1,24 @@
+# video-downloader
+
+> video-downloader is a desktop application for Windows, macOS and Linux that downloads videos and music from the Internet, organises them in a personal library and edits them with audio tools: cut, normalisation, silence removal, ducking, key and tempo, new duration, voice separation and karaoke.
+
+Key facts:
+- Type: desktop application (Windows, macOS, Linux)
+- Download engine: embedded yt-dlp (see the yt-dlp project for supported websites)
+- Original files are never modified: every editing tool creates a new file added to the library
+- An Internet connection is needed to download media and for AI and server-based tools (karaoke video, transcription, separation models)
+- Author: mickbad (independent developer)
+
+Editing tools:
+- Cut ranges, audio normalisation, silence removal, convert video to audio
+- Audio ducking: lowers the instruments when the voice is present, or throughout the whole audio or video file
+- Key (up to one octave) and tempo (0.5x to 2x) changes, independently
+- New duration (half to twice the original length)
+- Voice and instrument separation (drums, bass, guitar, piano depending on the mode)
+- Karaoke video with the vocals removed
+
+## Links
+- [Website](https://mickbad.github.io/video-downloader/): features, screenshots and FAQ (English and French)
+- [Download](https://github.com/mickbad/video-downloader/releases): latest releases
+- [Source repository](https://github.com/mickbad/video-downloader): GitHub project
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp): download engine and list of supported websites

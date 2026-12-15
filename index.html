@@ -3,12 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>video-downloader</title>
-<meta name="description" content="Download videos and music, organise them in your library and edit them with easy audio tools. Windows, macOS and Linux.">
-<meta property="og:title" content="video-downloader">
-<meta property="og:description" content="Download, edit and remix your media: cut, normalise, change key and tempo, new duration, voice separation and karaoke.">
-<meta property="og:image" content="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png">
+<title>video-downloader – Download, edit and remix your media</title>
+<meta name="description" content="Download videos and music, organise them in your library and edit them with easy audio tools: cut, normalise, ducking, key and tempo, new duration, voice separation and karaoke. Windows, macOS and Linux.">
+<meta name="author" content="mickbad">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#7c5cff">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://mickbad.github.io/video-downloader/">
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+
+<!-- Open Graph -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="video-downloader">
+<meta property="og:url" content="https://mickbad.github.io/video-downloader/">
+<meta property="og:title" content="video-downloader – Download, edit and remix your media">
+<meta property="og:description" content="Download, edit and remix your media: cut, normalise, ducking, change key and tempo, new duration, voice separation and karaoke.">
+<meta property="og:image" content="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png">
+<meta property="og:image:alt" content="video-downloader main window showing the download list and the media library">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="video-downloader – Download, edit and remix your media">
+<meta name="twitter:description" content="Download videos and music, then cut, normalise, duck, change key and tempo, separate voices and make karaoke. Windows, macOS, Linux.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png">
+<meta name="twitter:image:alt" content="video-downloader main window">
+
+<!-- Données structurées (schema.org / JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://mickbad.github.io/video-downloader/#author",
+      "name": "mickbad",
+      "url": "https://github.com/mickbad",
+      "sameAs": [
+        "https://github.com/mickbad",
+        "https://buymeacoffee.com/mickbad"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mickbad.github.io/video-downloader/#website",
+      "url": "https://mickbad.github.io/video-downloader/",
+      "name": "video-downloader",
+      "description": "Official page of video-downloader, a desktop app to download, edit and remix videos and music.",
+      "inLanguage": ["en", "fr"],
+      "publisher": { "@id": "https://mickbad.github.io/video-downloader/#author" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mickbad.github.io/video-downloader/#webpage",
+      "url": "https://mickbad.github.io/video-downloader/",
+      "name": "video-downloader – Download, edit and remix your media",
+      "description": "Download videos and music, organise them in your library and edit them with easy audio tools: cut, normalise, ducking, key and tempo, new duration, voice separation and karaoke.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-15",
+      "isPartOf": { "@id": "https://mickbad.github.io/video-downloader/#website" },
+      "about": { "@id": "https://mickbad.github.io/video-downloader/#app" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png",
+        "caption": "video-downloader main window"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://mickbad.github.io/video-downloader/#app",
+      "name": "video-downloader",
+      "description": "video-downloader is a desktop application for Windows, macOS and Linux that downloads videos and music from the Internet, organises them in a personal library and edits them with audio tools: cut, normalisation, silence removal, ducking, key and tempo, new duration, voice separation and karaoke.",
+      "url": "https://mickbad.github.io/video-downloader/",
+      "downloadUrl": "https://github.com/mickbad/video-downloader/releases",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Video downloader and audio editor",
+      "operatingSystem": "Windows, macOS, Linux",
+      "inLanguage": ["en", "fr"],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://github.com/mickbad/video-downloader/releases"
+      },
+      "author": { "@id": "https://mickbad.github.io/video-downloader/#author" },
+      "sameAs": ["https://github.com/mickbad/video-downloader"],
+      "image": "https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png",
+      "screenshot": [
+        {
+          "@type": "ImageObject",
+          "url": "https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png",
+          "caption": "Main window: downloads and personal files in one library"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos-main-download.png",
+          "caption": "Downloading a video or audio with progress and remaining time"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos-mixing.png",
+          "caption": "Editing tools: cut, normalise, ducking, key and tempo, new duration"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos-karaoke.png",
+          "caption": "Karaoke mode: separate vocals and instruments"
+        }
+      ],
+      "featureList": [
+        "Download videos and music from the Internet (powered by yt-dlp)",
+        "Personal library of downloads and MP3 / MP4 files with title, size and duration",
+        "Cut ranges of an audio or video file",
+        "Audio normalisation",
+        "Silence removal at the beginning, the end or everywhere in the file",
+        "Audio ducking: lower the instruments when the voice is present or throughout the whole file",
+        "Change key (up to one octave) and tempo (0.5x to 2x) independently",
+        "Change the duration of a song (half to twice its length)",
+        "Voice and instrument separation (drums, bass, guitar, piano depending on the mode)",
+        "Karaoke video creation with the vocals removed",
+        "Convert a video to audio",
+        "Edit ID3 tags and AI transcription"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://mickbad.github.io/video-downloader/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is video-downloader?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "video-downloader is a desktop app for Windows, macOS and Linux that downloads videos and music from the Internet, keeps them in a personal library and edits them with audio tools: cut, normalisation, silence removal, ducking, key and tempo, new duration, voice separation and karaoke."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which websites are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Videos are downloaded with the embedded yt-dlp program. Please refer to the yt-dlp project to see the full list of supported websites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is audio ducking and how does video-downloader do it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ducking lowers the instruments so that a voice stays clear and easy to understand. In video-downloader it can lower the instruments only when the voice is present, or throughout the whole audio or video file. The result is saved as a new file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my original file modified by the editing tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every tool creates a new file and adds it to your library. Your original file is never modified."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I separate vocals and instruments or make a karaoke video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click the Mixing button on any audio or video file, then choose voice separation or karaoke video. An Internet connection is required to download the separation models."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an Internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, to download media and to use the AI and server-based tools such as karaoke video and transcription. Some online tools are limited to media of a maximum duration."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
 <script>
   // thème appliqué avant l'affichage pour éviter un flash
   (function () {
@@ -137,7 +315,7 @@ header.nav.menu-open { background: var(--bg); border-bottom-color: var(--line); 
   display: none; overflow: hidden; max-height: 0; border-top: 1px solid transparent;
   transition: max-height .4s ease, border-color .3s;
 }
-.mobile-menu.open { max-height: 480px; border-top-color: var(--line); }
+.mobile-menu.open { max-height: 540px; border-top-color: var(--line); }
 .mobile-menu-inner { display: flex; flex-direction: column; gap: 4px; padding: 12px 0 20px; }
 .m-link {
   display: block; text-decoration: none; font-weight: 700; font-size: 1.05rem;
@@ -243,6 +421,28 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -.03em; line-heigh
 .card h3 { font-size: 1.08rem; margin-bottom: 6px; letter-spacing: -.01em; }
 .card p { color: var(--muted); font-size: .96rem; }
 
+/* carte large « ducking » */
+.card.wide {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: center;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--a1) 9%, var(--card)), var(--card) 60%);
+}
+.card.wide h3 { font-size: 1.3rem; }
+.card.wide p { font-size: 1rem; }
+.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.mode {
+  padding: 7px 13px; border-radius: 999px; font-weight: 700; font-size: .86rem;
+  background: color-mix(in srgb, var(--a1) 14%, transparent); border: 1px solid var(--line);
+}
+.duck { display: grid; gap: 12px; padding: 18px; border-radius: 16px; background: var(--bg2); border: 1px solid var(--line); }
+.duck-row { display: flex; align-items: center; gap: 12px; }
+.duck-label { width: 62px; flex-shrink: 0; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.duck-bars { flex: 1; display: flex; align-items: center; gap: 3px; height: 54px; }
+.duck-bars span { flex: 1; border-radius: 3px; height: var(--h, 60%); }
+.duck-music span { background: var(--a1); opacity: .85; animation: duckM 6s ease-in-out infinite; }
+.duck-voice span { background: var(--grad); animation: duckV 6s ease-in-out infinite; }
+@keyframes duckM { 0%, 22%, 78%, 100% { transform: scaleY(1); } 32%, 68% { transform: scaleY(.3); } }
+@keyframes duckV { 0%, 22%, 78%, 100% { opacity: .15; } 32%, 68% { opacity: 1; } }
+
 /* actions sur un fichier */
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
 .chip {
@@ -250,6 +450,16 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -.03em; line-heigh
   font-weight: 700; font-size: .9rem; transition: transform .2s, background .2s, color .2s;
 }
 .chip:hover { transform: translateY(-3px); background: var(--grad); color: #fff; border-color: transparent; }
+
+/* en bref (GEO) */
+.glance-sec { padding: 24px 0 0; }
+.glance {
+  max-width: 920px; margin-inline: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+}
+.glance > div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; }
+.glance dt { font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--a1); }
+.glance dd { margin-top: 4px; font-weight: 600; }
+.glance .span2 { grid-column: 1 / -1; }
 
 /* onglets de captures */
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
@@ -289,6 +499,19 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -.03em; line-heigh
 .info li b { font-size: 1.3rem; line-height: 1.3; }
 .info a { color: var(--a1); font-weight: 700; }
 
+/* FAQ */
+.faq { max-width: 820px; margin-inline: auto; display: grid; gap: 12px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; transition: border-color .25s, box-shadow .25s; }
+.faq details[open] { border-color: color-mix(in srgb, var(--a1) 45%, var(--line)); box-shadow: var(--shadow); }
+.faq summary {
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 18px 20px; font-weight: 800; font-size: 1.02rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex-shrink: 0; font-size: 1.4rem; line-height: 1; color: var(--a1); transition: transform .25s; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 20px 18px; color: var(--muted); }
+
 /* soutien */
 .support { text-align: center; }
 .support .box {
@@ -313,7 +536,7 @@ footer a:hover { color: var(--a1); }
    Responsive
    ============================================================ */
 @media (max-width: 980px) {
-  .hero-grid, .callout { grid-template-columns: 1fr; }
+  .hero-grid, .callout, .card.wide { grid-template-columns: 1fr; }
   .g4 { grid-template-columns: repeat(2, 1fr); }
   .g3 { grid-template-columns: repeat(2, 1fr); }
   .nav-links { display: none; }
@@ -325,7 +548,8 @@ footer a:hover { color: var(--a1); }
 @media (max-width: 600px) {
   section { padding: 60px 0; }
   .hero { padding-top: 36px; }
-  .g4, .g3 { grid-template-columns: 1fr; }
+  .glance-sec { padding-top: 12px; }
+  .g4, .g3, .glance { grid-template-columns: 1fr; }
   .btn { width: 100%; justify-content: center; }
   .nav-cta { display: none; }
 }
@@ -351,11 +575,12 @@ footer a:hover { color: var(--a1); }
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a class="brand" href="#top"><span class="brand-logo">▶</span> <span class="brand-name">video-downloader</span></a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Main">
       <a href="#features" data-i18n="nav_features">Features</a>
       <a href="#tools" data-i18n="nav_tools">Tools</a>
       <a href="#screens" data-i18n="nav_screens">Screenshots</a>
       <a href="#info" data-i18n="nav_info">Good to know</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
     </nav>
     <div class="nav-tools">
       <div class="seg" role="group" aria-label="Language">
@@ -374,9 +599,10 @@ footer a:hover { color: var(--a1); }
       <a class="m-link" style="--i:1" href="#tools" data-i18n="nav_tools">Tools</a>
       <a class="m-link" style="--i:2" href="#screens" data-i18n="nav_screens">Screenshots</a>
       <a class="m-link" style="--i:3" href="#info" data-i18n="nav_info">Good to know</a>
+      <a class="m-link" style="--i:4" href="#faq" data-i18n="nav_faq">FAQ</a>
       <div class="m-actions">
-        <a class="btn btn-primary" style="--i:4" href="https://github.com/mickbad/video-downloader/releases">⬇ <span data-i18n="cta_download">Download the app</span></a>
-        <a class="btn btn-coffee" style="--i:5" href="https://buymeacoffee.com/mickbad">☕ Buy Me a Coffee</a>
+        <a class="btn btn-primary" style="--i:5" href="https://github.com/mickbad/video-downloader/releases">⬇ <span data-i18n="cta_download">Download the app</span></a>
+        <a class="btn btn-coffee" style="--i:6" href="https://buymeacoffee.com/mickbad">☕ Buy Me a Coffee</a>
       </div>
     </div>
   </nav>
@@ -402,18 +628,36 @@ footer a:hover { color: var(--a1); }
     <div class="frame-wrap reveal" style="--delay:.15s">
       <div class="frame" id="heroFrame">
         <div class="frame-bar"><i></i><i></i><i></i></div>
-        <div class="shot"><img src="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png" alt="video-downloader main window" onerror="this.parentElement.classList.add('missing')"></div>
+        <div class="shot"><img src="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos.png" alt="video-downloader main window showing the download list and the media library" fetchpriority="high" onerror="this.parentElement.classList.add('missing')"></div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ===================== En bref (réponse directe, utile aux moteurs génératifs) ===================== -->
+<section class="glance-sec" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="sec-head reveal" style="margin-bottom:32px">
+      <span class="eyebrow" data-i18n="glance_eyebrow">At a glance</span>
+      <h2 id="about-title" data-i18n="glance_title">What is video-downloader?</h2>
+      <p data-i18n="glance_p"><b>video-downloader</b> is a desktop application for Windows, macOS and Linux that downloads videos and music from the Internet, organises them in a personal library and edits them with audio tools: cut, normalisation, silence removal, ducking, key and tempo, new duration, voice separation and karaoke.</p>
+    </div>
+    <dl class="glance reveal">
+      <div><dt data-i18n="g1_t">Type</dt><dd data-i18n="g1_d">Desktop application</dd></div>
+      <div><dt data-i18n="g2_t">Platforms</dt><dd data-i18n="g2_d">Windows, macOS, Linux</dd></div>
+      <div><dt data-i18n="g3_t">Download engine</dt><dd data-i18n="g3_d">yt-dlp (embedded)</dd></div>
+      <div><dt data-i18n="g4_t">Where to get it</dt><dd><a href="https://github.com/mickbad/video-downloader/releases" data-i18n="g4_d">GitHub releases page</a></dd></div>
+      <div class="span2"><dt data-i18n="g5_t">Editing tools</dt><dd data-i18n="g5_d">Cut ranges, normalisation, silence removal, ducking, key and tempo, new duration, voice separation, karaoke video, convert to audio</dd></div>
+    </dl>
+  </div>
+</section>
+
 <!-- ===================== Fonctionnalités ===================== -->
-<section id="features">
+<section id="features" aria-labelledby="features-title">
   <div class="container">
     <div class="sec-head reveal">
       <span class="eyebrow" data-i18n="feat_eyebrow">Features</span>
-      <h2 data-i18n="feat_title">Everything you need, in one app</h2>
+      <h2 id="features-title" data-i18n="feat_title">Everything you need, in one app</h2>
       <p data-i18n="feat_sub">From the first download to the final edit, without leaving the window.</p>
     </div>
 
@@ -431,12 +675,27 @@ footer a:hover { color: var(--a1); }
       <div class="card reveal" style="--delay:.16s">
         <div class="ico">🎛️</div>
         <h3 data-i18n="f3_t">Editing tools</h3>
-        <p data-i18n="f3_p">Cut, normalise, remove silences, change key and speed, stretch a song to a new length. Your original file is never modified.</p>
+        <p data-i18n="f3_p">Cut, normalise, remove silences, lower the instruments under a voice (ducking), change key and speed, stretch a song to a new length. Your original file is never modified.</p>
       </div>
       <div class="card reveal" style="--delay:.24s">
         <div class="ico">🎤</div>
         <h3 data-i18n="f4_t">Karaoke mode</h3>
         <p data-i18n="f4_p">Separate vocals and instruments, or create a karaoke video from any song.</p>
+      </div>
+      <div class="card wide reveal" style="--delay:.1s" id="ducking">
+        <div>
+          <div class="ico">🎚️</div>
+          <h3 data-i18n="f5_t">Audio ducking</h3>
+          <p data-i18n="f5_p">Lower the instruments to make a voice stand out, on any audio or video file: only at the moment the voice is present, or throughout the whole file.</p>
+          <div class="modes">
+            <span class="mode" data-i18n="duck_m1">🎤 Only when the voice is present</span>
+            <span class="mode" data-i18n="duck_m2">🎼 Throughout the whole file</span>
+          </div>
+        </div>
+        <div class="duck" id="duck" aria-hidden="true">
+          <div class="duck-row"><span class="duck-label" data-i18n="duck_voice">Voice</span><div class="duck-bars duck-voice"></div></div>
+          <div class="duck-row"><span class="duck-label" data-i18n="duck_music">Music</span><div class="duck-bars duck-music"></div></div>
+        </div>
       </div>
     </div>
 
@@ -455,11 +714,11 @@ footer a:hover { color: var(--a1); }
 </section>
 
 <!-- ===================== Outils ===================== -->
-<section id="tools">
+<section id="tools" aria-labelledby="tools-title">
   <div class="container">
     <div class="sec-head reveal">
       <span class="eyebrow" data-i18n="tools_eyebrow">Editing tools</span>
-      <h2 data-i18n="tools_title">Open the toolbox with one button</h2>
+      <h2 id="tools-title" data-i18n="tools_title">Open the toolbox with one button</h2>
       <p data-i18n="tools_sub">Use the Mixing button on any audio or video file. Every tool creates a new file and adds it to your library.</p>
     </div>
 
@@ -472,16 +731,17 @@ footer a:hover { color: var(--a1); }
       <div class="card reveal" style="--delay:.06s"><div class="ico">⏱️</div><h3 data-i18n="t6_t">New duration</h3><p data-i18n="t6_p">Make a song shorter or longer (half to twice its length). Musically matching passages are repeated or removed and blended smoothly.</p></div>
       <div class="card reveal" style="--delay:.12s"><div class="ico">🎙️</div><h3 data-i18n="t7_t">Voice separation</h3><p data-i18n="t7_p">Splits a song into voice, instruments and, depending on the mode, drums, bass, guitar or piano.</p></div>
       <div class="card reveal" style="--delay:.18s"><div class="ico">🎬</div><h3 data-i18n="t8_t">Karaoke video</h3><p data-i18n="t8_p">Creates a karaoke video from a song, with the vocals removed.</p></div>
+      <div class="card reveal" style="--delay:0s"><div class="ico">🎚️</div><h3 data-i18n="t9_t">Audio ducking</h3><p data-i18n="t9_p">Lowers the instruments when the voice is present, or throughout the whole audio or video file, so the voice stays clear.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ===================== Captures ===================== -->
-<section id="screens">
+<section id="screens" aria-labelledby="screens-title">
   <div class="container">
     <div class="sec-head reveal">
       <span class="eyebrow" data-i18n="scr_eyebrow">Screenshots</span>
-      <h2 data-i18n="scr_title">See it in action</h2>
+      <h2 id="screens-title" data-i18n="scr_title">See it in action</h2>
     </div>
 
     <div class="tabs reveal" id="tabs" role="tablist">
@@ -492,37 +752,37 @@ footer a:hover { color: var(--a1); }
     </div>
 
     <div class="stage reveal" style="--delay:.1s">
-      <div class="frame" id="stageFrame">
+      <figure class="frame" id="stageFrame">
         <div class="frame-bar"><i></i><i></i><i></i></div>
-        <div class="shot" id="stageShot"><img id="stageImg" src="" alt=""></div>
-      </div>
+        <div class="shot" id="stageShot"><img id="stageImg" src="" alt="" loading="lazy"></div>
+      </figure>
       <p class="caption" id="caption"></p>
     </div>
   </div>
 </section>
 
 <!-- ===================== Karaoké ===================== -->
-<section>
+<section aria-labelledby="karaoke-title">
   <div class="container">
     <div class="callout reveal">
       <div>
-        <h2 data-i18n="kar_title">Karaoke mode</h2>
+        <h2 id="karaoke-title" data-i18n="kar_title">Karaoke mode</h2>
         <p data-i18n="kar_p">Karaoke mode separates vocals and instruments from an audio file. An Internet connection is required to download the separation models.</p>
       </div>
       <div class="frame">
         <div class="frame-bar"><i></i><i></i><i></i></div>
-        <div class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos-karaoke.png" alt="Karaoke mode" onerror="this.parentElement.classList.add('missing')"></div>
+        <div class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/mickbad/video-downloader/main/video-downloader-macos-karaoke.png" alt="video-downloader karaoke mode separating vocals and instruments" onerror="this.parentElement.classList.add('missing')"></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===================== Bon à savoir ===================== -->
-<section id="info">
+<section id="info" aria-labelledby="info-title">
   <div class="container">
     <div class="sec-head reveal">
       <span class="eyebrow" data-i18n="info_eyebrow">Good to know</span>
-      <h2 data-i18n="info_title">A few things before you start</h2>
+      <h2 id="info-title" data-i18n="info_title">A few things before you start</h2>
     </div>
     <ul class="info">
       <li class="reveal"><b>📡</b><span data-i18n="info_1">Videos are downloaded with the embedded <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">yt-dlp</a> program. Please refer to the yt-dlp project to see the full list of supported websites.</span></li>
@@ -530,6 +790,42 @@ footer a:hover { color: var(--a1); }
       <li class="reveal" style="--delay:.12s"><b>⏳</b><span data-i18n="info_3">Some tools take a little time on long files: a progress window shows the percentage and the estimated time remaining.</span></li>
       <li class="reveal" style="--delay:.18s"><b>📏</b><span data-i18n="info_4">Some online tools are limited to media of a maximum duration.</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- ===================== FAQ (même contenu que le JSON-LD FAQPage) ===================== -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="faq_eyebrow">FAQ</span>
+      <h2 id="faq-title" data-i18n="faq_title">Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary data-i18n="q1">What is video-downloader?</summary>
+        <p data-i18n="a1">video-downloader is a desktop app for Windows, macOS and Linux that downloads videos and music from the Internet, keeps them in a personal library and edits them with audio tools: cut, normalisation, silence removal, ducking, key and tempo, new duration, voice separation and karaoke.</p>
+      </details>
+      <details class="reveal">
+        <summary data-i18n="q2">Which websites are supported?</summary>
+        <p data-i18n="a2">Videos are downloaded with the embedded yt-dlp program. Please refer to the yt-dlp project to see the full list of supported websites.</p>
+      </details>
+      <details class="reveal">
+        <summary data-i18n="q3">What is audio ducking and how does video-downloader do it?</summary>
+        <p data-i18n="a3">Ducking lowers the instruments so that a voice stays clear and easy to understand. In video-downloader it can lower the instruments only when the voice is present, or throughout the whole audio or video file. The result is saved as a new file.</p>
+      </details>
+      <details class="reveal">
+        <summary data-i18n="q4">Is my original file modified by the editing tools?</summary>
+        <p data-i18n="a4">No. Every tool creates a new file and adds it to your library. Your original file is never modified.</p>
+      </details>
+      <details class="reveal">
+        <summary data-i18n="q5">How do I separate vocals and instruments or make a karaoke video?</summary>
+        <p data-i18n="a5">Click the Mixing button on any audio or video file, then choose voice separation or karaoke video. An Internet connection is required to download the separation models.</p>
+      </details>
+      <details class="reveal">
+        <summary data-i18n="q6">Do I need an Internet connection?</summary>
+        <p data-i18n="a6">Yes, to download media and to use the AI and server-based tools such as karaoke video and transcription. Some online tools are limited to media of a maximum duration.</p>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -553,7 +849,7 @@ footer a:hover { color: var(--a1); }
 <footer>
   <div class="container">
     <a href="https://github.com/mickbad/video-downloader">video-downloader on GitHub</a> ·
-    <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>
+    <!-- <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> -->
   </div>
 </footer>
 
@@ -572,18 +868,28 @@ footer a:hover { color: var(--a1); }
   /* ---------------- Traductions ---------------- */
   var I18N = {
     en: {
-      nav_features: "Features", nav_tools: "Tools", nav_screens: "Screenshots", nav_info: "Good to know",
+      nav_features: "Features", nav_tools: "Tools", nav_screens: "Screenshots", nav_info: "Good to know", nav_faq: "FAQ",
       cta_download: "Download the app", cta_download_short: "Download",
       hero_pill: "Windows · macOS · Linux",
       hero_title_1: "Download.", hero_title_2: "Edit. Remix.",
       hero_lead: "Download videos and music from the Internet, keep them in your own library and edit them with easy-to-use audio tools. No technical knowledge needed: paste a link, download, and open the tools you want.",
       hero_note: "See the release page to download the app.",
+      glance_eyebrow: "At a glance", glance_title: "What is video-downloader?",
+      glance_p: "<b>video-downloader</b> is a desktop application for Windows, macOS and Linux that downloads videos and music from the Internet, organises them in a personal library and edits them with audio tools: cut, normalisation, silence removal, ducking, key and tempo, new duration, voice separation and karaoke.",
+      g1_t: "Type", g1_d: "Desktop application",
+      g2_t: "Platforms", g2_d: "Windows, macOS, Linux",
+      g3_t: "Download engine", g3_d: "yt-dlp (embedded)",
+      g4_t: "Where to get it", g4_d: "GitHub releases page",
+      g5_t: "Editing tools", g5_d: "Cut ranges, normalisation, silence removal, ducking, key and tempo, new duration, voice separation, karaoke video, convert to audio",
       feat_eyebrow: "Features", feat_title: "Everything you need, in one app",
       feat_sub: "From the first download to the final edit, without leaving the window.",
       f1_t: "Easy downloading", f1_p: "Paste a link and pick video or audio. Follow each download with the percentage and the estimated time remaining, and restart one that failed.",
       f2_t: "Your libraries", f2_p: "Your downloads and your own MP3 / MP4 files live in one place, with title, size and duration. Clean up the list in one click.",
-      f3_t: "Editing tools", f3_p: "Cut, normalise, remove silences, change key and speed, stretch a song to a new length. Your original file is never modified.",
+      f3_t: "Editing tools", f3_p: "Cut, normalise, remove silences, lower the instruments under a voice (ducking), change key and speed, stretch a song to a new length. Your original file is never modified.",
       f4_t: "Karaoke mode", f4_p: "Separate vocals and instruments, or create a karaoke video from any song.",
+      f5_t: "Audio ducking", f5_p: "Lower the instruments to make a voice stand out, on any audio or video file: only at the moment the voice is present, or throughout the whole file.",
+      duck_m1: "🎤 Only when the voice is present", duck_m2: "🎼 Throughout the whole file",
+      duck_voice: "Voice", duck_music: "Music",
       file_title: "On every file, in one click",
       file_1: "🔊 Play a short preview", file_2: "📂 Open the file or its folder", file_3: "🏷️ Edit ID3 tags",
       file_4: "✨ AI analysis (transcription)", file_5: "🎚️ Editing tools", file_6: "🗑️ Delete",
@@ -597,11 +903,16 @@ footer a:hover { color: var(--a1); }
       t6_t: "New duration", t6_p: "Make a song shorter or longer (half to twice its length). Musically matching passages are repeated or removed and blended smoothly.",
       t7_t: "Voice separation", t7_p: "Splits a song into voice, instruments and, depending on the mode, drums, bass, guitar or piano.",
       t8_t: "Karaoke video", t8_p: "Creates a karaoke video from a song, with the vocals removed.",
+      t9_t: "Audio ducking", t9_p: "Lowers the instruments when the voice is present, or throughout the whole audio or video file, so the voice stays clear.",
       scr_eyebrow: "Screenshots", scr_title: "See it in action",
       scr_t0: "Main window", scr_t1: "Downloading", scr_t2: "Editing tools", scr_t3: "Karaoke",
+      alt0: "video-downloader main window showing the download list and the media library",
+      alt1: "video-downloader downloading a video with progress and remaining time",
+      alt2: "video-downloader editing tools dialog: cut, normalise, ducking, key and tempo, new duration",
+      alt3: "video-downloader karaoke mode separating vocals and instruments",
       cap0: "Your downloads and your own files in one place, each with its title, size and duration.",
       cap1: "Paste a link, choose video or audio and follow the progress of each download.",
-      cap2: "Cut, normalise, change key and tempo, set a new duration… all from one dialog.",
+      cap2: "Cut, normalise, duck, change key and tempo, set a new duration… all from one dialog.",
       cap3: "Separate vocals and instruments, or create a karaoke video.",
       kar_title: "Karaoke mode",
       kar_p: "Karaoke mode separates vocals and instruments from an audio file. An Internet connection is required to download the separation models.",
@@ -610,23 +921,46 @@ footer a:hover { color: var(--a1); }
       info_2: "An Internet connection is needed to download media and for the AI and server-based tools (karaoke video, transcription).",
       info_3: "Some tools take a little time on long files: a progress window shows the percentage and the estimated time remaining.",
       info_4: "Some online tools are limited to media of a maximum duration.",
+      faq_eyebrow: "FAQ", faq_title: "Frequently asked questions",
+      q1: "What is video-downloader?",
+      a1: "video-downloader is a desktop app for Windows, macOS and Linux that downloads videos and music from the Internet, keeps them in a personal library and edits them with audio tools: cut, normalisation, silence removal, ducking, key and tempo, new duration, voice separation and karaoke.",
+      q2: "Which websites are supported?",
+      a2: "Videos are downloaded with the embedded yt-dlp program. Please refer to the yt-dlp project to see the full list of supported websites.",
+      q3: "What is audio ducking and how does video-downloader do it?",
+      a3: "Ducking lowers the instruments so that a voice stays clear and easy to understand. In video-downloader it can lower the instruments only when the voice is present, or throughout the whole audio or video file. The result is saved as a new file.",
+      q4: "Is my original file modified by the editing tools?",
+      a4: "No. Every tool creates a new file and adds it to your library. Your original file is never modified.",
+      q5: "How do I separate vocals and instruments or make a karaoke video?",
+      a5: "Click the Mixing button on any audio or video file, then choose voice separation or karaoke video. An Internet connection is required to download the separation models.",
+      q6: "Do I need an Internet connection?",
+      a6: "Yes, to download media and to use the AI and server-based tools such as karaoke video and transcription. Some online tools are limited to media of a maximum duration.",
       sup_title: "Support the project",
       sup_p: "<b>video-downloader</b> is made by an independent developer. If it is useful to you, you can support its development.",
       page_title: "video-downloader – Download, edit and remix your media"
     },
     fr: {
-      nav_features: "Fonctionnalités", nav_tools: "Outils", nav_screens: "Captures", nav_info: "Bon à savoir",
+      nav_features: "Fonctionnalités", nav_tools: "Outils", nav_screens: "Captures", nav_info: "Bon à savoir", nav_faq: "FAQ",
       cta_download: "Télécharger l'application", cta_download_short: "Télécharger",
       hero_pill: "Windows · macOS · Linux",
       hero_title_1: "Téléchargez.", hero_title_2: "Retouchez. Remixez.",
       hero_lead: "Téléchargez des vidéos et de la musique depuis Internet, rangez-les dans votre propre bibliothèque et retouchez-les avec des outils audio simples. Aucune connaissance technique : collez un lien, téléchargez, puis ouvrez les outils dont vous avez besoin.",
       hero_note: "Rendez-vous sur la page des releases pour télécharger l'application.",
+      glance_eyebrow: "En bref", glance_title: "Qu'est-ce que video-downloader ?",
+      glance_p: "<b>video-downloader</b> est une application de bureau pour Windows, macOS et Linux qui télécharge des vidéos et de la musique depuis Internet, les range dans une bibliothèque personnelle et les retouche avec des outils audio : découpe, normalisation, suppression des silences, ducking, tonalité et tempo, nouvelle durée, séparation des voix et karaoké.",
+      g1_t: "Type", g1_d: "Application de bureau",
+      g2_t: "Plateformes", g2_d: "Windows, macOS, Linux",
+      g3_t: "Moteur de téléchargement", g3_d: "yt-dlp (embarqué)",
+      g4_t: "Où la trouver", g4_d: "Page des releases GitHub",
+      g5_t: "Outils de retouche", g5_d: "Plages de coupure, normalisation, suppression des silences, ducking, tonalité et tempo, nouvelle durée, séparation des voix, vidéo karaoké, conversion en audio",
       feat_eyebrow: "Fonctionnalités", feat_title: "Tout ce qu'il vous faut, dans une seule application",
       feat_sub: "Du premier téléchargement à la retouche finale, sans quitter la fenêtre.",
       f1_t: "Téléchargement facile", f1_p: "Collez un lien et choisissez vidéo ou audio. Suivez chaque téléchargement avec le pourcentage et le temps restant, et relancez celui qui a échoué.",
       f2_t: "Vos bibliothèques", f2_p: "Vos téléchargements et vos propres fichiers MP3 / MP4 au même endroit, avec titre, taille et durée. Nettoyez la liste en un clic.",
-      f3_t: "Outils de retouche", f3_p: "Découpez, normalisez, supprimez les silences, changez tonalité et vitesse, allongez ou raccourcissez un morceau. Votre fichier d'origine n'est jamais modifié.",
+      f3_t: "Outils de retouche", f3_p: "Découpez, normalisez, supprimez les silences, baissez les instruments sous la voix (ducking), changez tonalité et vitesse, allongez ou raccourcissez un morceau. Votre fichier d'origine n'est jamais modifié.",
       f4_t: "Mode karaoké", f4_p: "Séparez les voix et les instruments, ou créez une vidéo de karaoké à partir de n'importe quel morceau.",
+      f5_t: "Ducking audio", f5_p: "Baissez les instruments pour mettre une voix en avant, sur n'importe quel fichier audio ou vidéo : uniquement au moment où la voix est présente, ou tout au long du fichier.",
+      duck_m1: "🎤 Uniquement quand la voix est présente", duck_m2: "🎼 Tout au long du fichier",
+      duck_voice: "Voix", duck_music: "Musique",
       file_title: "Sur chaque fichier, en un clic",
       file_1: "🔊 Écouter un court extrait", file_2: "📂 Ouvrir le fichier ou son dossier", file_3: "🏷️ Modifier les tags ID3",
       file_4: "✨ Analyse IA (transcription)", file_5: "🎚️ Outils de retouche", file_6: "🗑️ Supprimer",
@@ -640,11 +974,16 @@ footer a:hover { color: var(--a1); }
       t6_t: "Nouvelle durée", t6_p: "Raccourcissez ou allongez un morceau (de la moitié au double). Les passages musicalement compatibles sont répétés ou supprimés puis fondus en douceur.",
       t7_t: "Séparation des voix", t7_p: "Sépare un morceau en voix, instruments et, selon le mode, batterie, basse, guitare ou piano.",
       t8_t: "Vidéo karaoké", t8_p: "Crée une vidéo de karaoké à partir d'un morceau, sans la voix.",
+      t9_t: "Ducking audio", t9_p: "Baisse les instruments au moment de la voix, ou tout au long du fichier audio ou vidéo, pour que la voix reste bien claire.",
       scr_eyebrow: "Captures d'écran", scr_title: "Découvrez-le en action",
       scr_t0: "Fenêtre principale", scr_t1: "Téléchargement", scr_t2: "Outils de retouche", scr_t3: "Karaoké",
+      alt0: "Fenêtre principale de video-downloader avec la liste des téléchargements et la bibliothèque",
+      alt1: "video-downloader en train de télécharger une vidéo, avec progression et temps restant",
+      alt2: "Fenêtre des outils de retouche de video-downloader : découpe, normalisation, ducking, tonalité et tempo, nouvelle durée",
+      alt3: "Mode karaoké de video-downloader séparant les voix et les instruments",
       cap0: "Vos téléchargements et vos propres fichiers au même endroit, avec titre, taille et durée.",
       cap1: "Collez un lien, choisissez vidéo ou audio et suivez l'avancement de chaque téléchargement.",
-      cap2: "Découpez, normalisez, changez tonalité et tempo, définissez une nouvelle durée… depuis une seule fenêtre.",
+      cap2: "Découpez, normalisez, appliquez le ducking, changez tonalité et tempo, définissez une nouvelle durée… depuis une seule fenêtre.",
       cap3: "Séparez les voix et les instruments, ou créez une vidéo de karaoké.",
       kar_title: "Mode karaoké",
       kar_p: "Le mode karaoké sépare les voix et les instruments d'un fichier audio. Une connexion Internet est nécessaire pour télécharger les modèles de séparation.",
@@ -653,6 +992,19 @@ footer a:hover { color: var(--a1); }
       info_2: "Une connexion Internet est nécessaire pour télécharger les médias et pour les outils IA et serveur (vidéo karaoké, transcription).",
       info_3: "Certains outils demandent un peu de temps sur les fichiers longs : une fenêtre de progression indique le pourcentage et le temps restant estimé.",
       info_4: "Certains outils en ligne sont limités à des médias d'une durée maximale.",
+      faq_eyebrow: "FAQ", faq_title: "Questions fréquentes",
+      q1: "Qu'est-ce que video-downloader ?",
+      a1: "video-downloader est une application de bureau pour Windows, macOS et Linux qui télécharge des vidéos et de la musique depuis Internet, les range dans une bibliothèque personnelle et les retouche avec des outils audio : découpe, normalisation, suppression des silences, ducking, tonalité et tempo, nouvelle durée, séparation des voix et karaoké.",
+      q2: "Quels sites sont pris en charge ?",
+      a2: "Les vidéos sont téléchargées grâce au programme yt-dlp, embarqué dans le logiciel. Reportez-vous au projet yt-dlp pour consulter la liste complète des sites pris en charge.",
+      q3: "Qu'est-ce que le ducking audio et comment video-downloader le réalise-t-il ?",
+      a3: "Le ducking baisse les instruments pour que la voix reste claire et facile à comprendre. Dans video-downloader, il peut baisser les instruments uniquement au moment où la voix est présente, ou tout au long du fichier audio ou vidéo. Le résultat est enregistré dans un nouveau fichier.",
+      q4: "Mon fichier d'origine est-il modifié par les outils de retouche ?",
+      a4: "Non. Chaque outil crée un nouveau fichier ajouté à votre bibliothèque. Votre fichier d'origine n'est jamais modifié.",
+      q5: "Comment séparer les voix et les instruments ou créer une vidéo karaoké ?",
+      a5: "Cliquez sur le bouton Mixage d'un fichier audio ou vidéo, puis choisissez la séparation des voix ou la vidéo karaoké. Une connexion Internet est nécessaire pour télécharger les modèles de séparation.",
+      q6: "Ai-je besoin d'une connexion Internet ?",
+      a6: "Oui, pour télécharger les médias et utiliser les outils IA et serveur comme la vidéo karaoké et la transcription. Certains outils en ligne sont limités à des médias d'une durée maximale.",
       sup_title: "Soutenir le projet",
       sup_p: "<b>video-downloader</b> est développé par un développeur indépendant. S'il vous est utile, vous pouvez soutenir son développement.",
       page_title: "video-downloader – Téléchargez, retouchez et remixez vos médias"
@@ -678,6 +1030,7 @@ footer a:hover { color: var(--a1); }
       b.classList.toggle("on", b.getAttribute("data-lang") === lang);
     });
     captionEl.textContent = I18N[lang]["cap" + currentShot];
+    document.getElementById("stageImg").alt = I18N[lang]["alt" + currentShot];
     store("vd-lang", lang);
   }
 
@@ -711,7 +1064,7 @@ footer a:hover { color: var(--a1); }
     void stageShot.offsetWidth; // relance l'animation
     stageImg.onerror = function () { stageShot.classList.add("missing"); };
     stageImg.src = IMG + SHOTS[i];
-    stageImg.alt = I18N[lang]["scr_t" + i];
+    stageImg.alt = I18N[lang]["alt" + i];
     stageShot.classList.add("shot-in");
     captionEl.textContent = I18N[lang]["cap" + i];
   }
@@ -728,6 +1081,15 @@ footer a:hover { color: var(--a1); }
     s.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + "s";
     eq.appendChild(s);
   }
+
+  /* ---------------- Illustration du ducking (voix / musique) ---------------- */
+  document.querySelectorAll("#duck .duck-bars").forEach(function (row) {
+    for (var k = 0; k < 36; k++) {
+      var b = document.createElement("span");
+      b.style.setProperty("--h", (30 + Math.random() * 70).toFixed(0) + "%");
+      row.appendChild(b);
+    }
+  });
 
   /* ---------------- Apparition au défilement ---------------- */
   var reveals = document.querySelectorAll(".reveal");
