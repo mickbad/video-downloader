@@ -1,0 +1,37 @@
+[
+ {
+   "question": "Come scaricare un video o soltanto la sua traccia audio?",\
+   "answer": "Per scaricare un contenuto multimediale, avete due possibilità.\n\nPotete incollare direttamente l'indirizzo della pagina in cui viene trasmesso il video nell'area di ricerca.\n\nL'elenco dei siti compatibili è disponibile qui: https\://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md.\n\nPotete anche cercare un termine nell'area di ricerca. In questo caso, i risultati della ricerca provengono esclusivamente da YouTube.\n\nPotete cercare un argomento o un autore (canale YouTube) aggiungendo « @ » davanti al suo nome, ad esempio « @korben ».\n\nUna volta individuato il contenuto multimediale, scegliete se desiderate scaricare il video oppure soltanto l'audio.\n\nUna finestra di dialogo vi consente quindi di accedere alla pagina dei download per seguirne l'avanzamento.\n\nAl termine del download, può essere riprodotto un suono per avvisarvi. Questo suono può essere disattivato nelle impostazioni dell'applicazione.",\
+   "tags": ["download", "ricerca", "audio"]\
+ },
+ {
+   "question": "Come scaricare video o musica da una playlist di YouTube?",\
+   "answer": "Se l'indirizzo cercato corrisponde a una playlist di YouTube, l'applicazione la rileva automaticamente.\n\nViene quindi visualizzata una finestra di dialogo specifica che vi consente di scegliere esattamente i contenuti multimediali da scaricare.\n\nPer ogni elemento, potete scegliere se scaricare il video oppure soltanto l'audio.\n\nPotete scaricare l'intera playlist oppure selezionare soltanto alcuni elementi. In questo modo evitate di scaricare i contenuti multimediali di cui non avete bisogno.",\
+   "tags": ["download", "playlist", "audio"]\
+ },
+ {
+   "question": "Perché la mia ricerca non restituisce alcun risultato, mentre YouTube trova correttamente i video nel mio browser?",\
+   "answer": "In alcuni casi, YouTube limita i risultati accessibili senza aver effettuato l'accesso, in particolare per alcuni contenuti considerati sensibili, riservati a determinati utenti o soggetti a restrizioni.\n\nIn questi casi, l'applicazione potrebbe non ricevere alcun risultato, mentre il vostro browser visualizza correttamente i video perché avete già effettuato l'accesso.\n\nPer risolvere questo problema, aprite le impostazioni dell'applicazione e selezionate il browser che utilizzate abitualmente per YouTube.\n\nL'applicazione potrà così utilizzare la sessione di questo browser, ovvero le informazioni che indicano che avete già effettuato l'accesso al vostro account.\n\nIn pratica, l'applicazione richiede i risultati a YouTube utilizzando la sessione esistente del vostro browser, anziché effettuare la ricerca come un utente non connesso.\n\nNon è quindi necessario inserire la vostra password nell'applicazione.",\
+   "tags": ["ricerca", "browser", "account"]\
+ },
+ {
+   "question": "Come scaricare un video da un sito che richiede l'accesso a un account?",\
+   "answer": "Alcuni siti consentono di visualizzare un video soltanto dopo aver effettuato l'accesso al proprio account.\n\nIn questo caso, l'applicazione può utilizzare la sessione del vostro browser.\n\nPer prima cosa, aprite le impostazioni dell'applicazione e selezionate il browser in cui avete già effettuato l'accesso al sito interessato.\n\nAprite quindi il sito con questo browser, effettuate normalmente l'accesso se necessario e copiate l'indirizzo della pagina contenente il video.\n\nIncollate questo indirizzo nell'applicazione per avviare il download.\n\nIl vantaggio di questo metodo è che l'applicazione può utilizzare la connessione già stabilita nel vostro browser, senza chiedervi di comunicare la vostra password all'applicazione.",\
+   "tags": ["download", "browser", "account"]\
+ },
+ {
+   "question": "Come evitare che il numero della traccia venga aggiunto ai nomi dei file di una playlist?",\
+   "answer": "L'applicazione può aggiungere automaticamente il numero di ogni traccia all'inizio del nome del file. Questa funzione è utile per mantenere l'ordine di una playlist.\n\nSe non desiderate questo numero, aprite le impostazioni dell'applicazione e accedete alla sezione « Archiviazione ».\n\nQui troverete un interruttore che consente di attivare o disattivare l'aggiunta del numero della traccia al nome dei file.\n\nDisattivate semplicemente questa opzione affinché i prossimi file scaricati non riportino più il numero della traccia nel nome.",\
+   "tags": ["playlist", "archiviazione", "download"]\
+ },
+ {
+   "question": "Come creare un video karaoke a partire da una canzone?",\
+   "answer": "Per creare un video karaoke, l'applicazione ha bisogno di una trascrizione del testo della canzone.\n\nQuesta trascrizione viene realizzata utilizzando Mistral AI. È quindi necessario disporre di un account Mistral AI e ottenere una chiave API.\n\nSe non sapete come ottenere questa chiave, nelle impostazioni dell'applicazione è disponibile una guida accessibile direttamente tramite un link cliccabile.\n\nUna volta inserita la chiave nell'applicazione, aprite gli strumenti del contenuto multimediale da cui desiderate creare il karaoke e selezionate « Crea un video karaoke ».\n\nSelezionate quindi la lingua del testo e avviate la trascrizione.\n\nPrendetevi il tempo necessario per verificare e correggere la trascrizione, se necessario, quindi scegliete le ultime impostazioni di generazione.\n\nQuando inviate la richiesta di creazione al server, nella libreria locale appare una nuova voce.\n\nQuesta corrisponde al contenuto multimediale in fase di generazione e vi consente di ritrovare il risultato una volta completata l'elaborazione.",\
+   "tags": ["karaoke", "trascrizione", "libreria"]\
+ },
+ {
+   "question": "Qual è la differenza tra la pagina dei download e la libreria locale?",\
+   "answer": "Questi due spazi hanno funzioni diverse.\n\nLa pagina « Download » raccoglie i download effettuati tramite il motore di ricerca oppure inserendo direttamente l'indirizzo di un video.\n\nLa « Libreria locale », invece, contiene i contenuti multimediali caricati dal disco del vostro computer.\n\nTutti i file utilizzati dall'applicazione, compresi quelli della libreria, vengono salvati in una cartella specifica. Potete scegliere la posizione di questa cartella nelle impostazioni dell'applicazione.\n\nNella libreria locale, potete eliminare una voce e il relativo file dalla cartella locale.\n\nAttenzione: nella pagina « Download », l'azione « Pulisci elenco » non elimina i file scaricati. Elimina soltanto le voci visualizzate nell'elenco.\n\nI file rimangono quindi presenti sul vostro computer.\n\nPer ogni contenuto multimediale, potete anche utilizzare l'anteprima audio situata all'inizio della riga.\n\nFacendo clic sulla riga, potete aprire il contenuto multimediale con gli strumenti disponibili sul vostro computer.",\
+   "tags": ["libreria", "download", "archiviazione"]\
+ }
+]
